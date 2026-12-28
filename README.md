@@ -103,8 +103,10 @@ name 27 Dec 2026):**
   bare-prompt behaviour, and the reason gateway output is treated
   as untrusted.
 - Aurora fusion: real registration, routing, submit, dispatch, and
-  refusal, per the test suite (24 tests, all passing — see
-  `BUILD-REPORT.md` for the original build record).
+  refusal, per the test suite (29 tests, all passing, on full
+  `tests/` discovery — proof run 29 Dec 2026; `test_engine.py`
+  alone is 24 — see `BUILD-REPORT.md` for the original build
+  record).
 
 **Unproven / standing limits:**
 
