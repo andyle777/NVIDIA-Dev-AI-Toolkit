@@ -74,13 +74,14 @@ def assert_no_private_context(prompt, private=False):
 class GatewayClient:
     """Workers AI bulk-grunt client with the guardrails built in.
 
-    dry_run=True (the default for tests and planning) never executes
+    dry_run=True (the default) never executes
     the helper: it returns the exact call it WOULD make, so a plan can
-    be inspected and quoted without spending neurons.
+    be inspected and quoted without spending neurons. Callers must
+    explicitly choose dry_run=False to execute the connector helper.
     """
 
     def __init__(self, account_id=ACCOUNT_ID, model=DEFAULT_MODEL,
-                 dry_run=False, timeout_s=120):
+                 dry_run=True, timeout_s=120):
         if not model.startswith("@cf/"):
             raise ValueError(
                 f"model must be a Workers AI id ('@cf/...'), got {model!r}")
