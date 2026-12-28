@@ -1,5 +1,7 @@
 # NVIDIA Dev AI Toolkit
 
+**Repository baseline:** `3a761e27` records the initial standalone release and 24/24 suite. The skill index describes a 639-entry local library snapshot, not a guarantee the installed library is identical on another machine. The gateway remains explicitly gated.
+
 Samus's harness-layer dev toolkit. Built 26 Dec 2026 as the
 **NVIDIA Dev Engine** at Andy's order ("Make The NVIDIA Dev Engine
 and combine it with the PPE of your choice" — "Fusion time"), and
