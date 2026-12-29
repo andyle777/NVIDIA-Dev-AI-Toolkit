@@ -1987,6 +1987,13 @@
    "path": "/home/hatch/workspace/custom-skills/ethos-write/SKILL.md"
   },
   {
+   "name": "evidence-adjudication",
+   "folder": "evidence-adjudication",
+   "description": "Settle a disputed multi-claim technical assertion claim-by-claim against a named arbiter: findings labelled PROVEN, INFERRED, CLAIMED or UNKNOWN, and per-claim verdicts CONFIRMED, REFUTED, PARTLY or OPEN.",
+   "families": [],
+   "path": "/home/hatch/workspace/custom-skills/evidence-adjudication/SKILL.md"
+  },
+  {
    "name": "evo2-nim",
    "folder": "evo2-nim",
    "description": "Generate and analyze DNA sequences using NVIDIA's Evo 2 BioNeMo NIM microservice. Use for Evo2/Evo 2, DNA generation, genomic sequence generation, hosted generation, local Docker deployment, local forward passes, layer outputs, logits, sampled probabilities, and BioNeMo NIM workflows.",
@@ -2958,6 +2965,13 @@
    "description": "Playbook for launching, monitoring, stopping, and debugging NeMo-RL recipes on a Kubernetes cluster via the nrl-k8s CLI. Covers ephemeral vs long-lived RayCluster modes, iterating on runs, and debugging hung or failed training jobs.",
    "families": [],
    "path": "/home/hatch/workspace/custom-skills/launch-nemo-rl/SKILL.md"
+  },
+  {
+   "name": "licence-screen",
+   "folder": "licence-screen",
+   "description": "Screen a candidate component on all three layers \u2014 code licence, weights licence, and dependency licences \u2014 before adoption; verdicts ADOPT, ADAPT, DECLINE or UNVERIFIED, with the failing or unverified layer named.",
+   "families": [],
+   "path": "/home/hatch/workspace/custom-skills/licence-screen/SKILL.md"
   },
   {
    "name": "lightpanda",
@@ -4323,6 +4337,13 @@
    "description": "Build or maintain Cloudflare Sandbox apps on the stable @cloudflare/sandbox package. Use sandbox-next for preview apps and sandbox-migrate-to-next for stable-to-preview migrations.",
    "families": [],
    "path": "/home/hatch/workspace/custom-skills/sandbox-stable/SKILL.md"
+  },
+  {
+   "name": "scan-contract",
+   "folder": "scan-contract",
+   "description": "One contract per scan: no scan runs, and no scan result is reported, without a contract stating its surface, tool and pin, fail posture, and whether it is advisory or enforced.",
+   "families": [],
+   "path": "/home/hatch/workspace/custom-skills/scan-contract/SKILL.md"
   },
   {
    "name": "sdm-tabular-prediction",
