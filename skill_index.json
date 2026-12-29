@@ -2141,6 +2141,13 @@
    "path": "/home/hatch/workspace/custom-skills/give_one_straight_opinion/SKILL.md"
   },
   {
+   "name": "gpu-emulation-fusion",
+   "folder": "gpu-emulation-fusion",
+   "description": "Use for work on software GPU emulation and simulation: running CUDA, HIP or OpenCL workloads on a CPU with no GPU present, building or extending a fake driver / device-profile layer, adding a timing model to a functional GPU simulator, checker-style correctness analysis inside a simulator, or fusing material from other GPU simulators (GPGPU-Sim, MGPUSim/Akita, Oclgrind, SwiftShader, LLVMpipe/gallivm, fake-gpu-operator) into one. Covers the simulation-level landscape, the timing-annex pattern, device-reporting fidelity, the donor map with licences, and the gaps only hardware measurement can close. Not for work on real GPUs (profiling, porting, sanitizers on hardware), not for DOCA device emulation on BlueField (doca-devemu), not for serving-capacity simulation (AISim skills), and not for quantum simulation (CUDA-Q skills).",
+   "families": [],
+   "path": "/home/hatch/workspace/custom-skills/gpu-emulation-fusion/SKILL.md"
+  },
+  {
    "name": "holoscan-app-debug-build-run",
    "folder": "holoscan-app-debug-build-run",
    "description": "Use when a concrete holoscan command fails, hangs, regresses, or returns wrong output in holoscan-applications or a standalone Module or app. Non-failing Module work: holoscan-module-lifecycle.",
@@ -3983,6 +3990,13 @@
    "path": "/home/hatch/workspace/custom-skills/openfold3-nim/SKILL.md"
   },
   {
+   "name": "orchestration-oversight",
+   "folder": "orchestration-oversight",
+   "description": "Standing practice for delegating work, running long jobs, and reporting back \u2014 distilled from the 22\u201329 Dec 2026 intake (Manager Agent challenge; Toma\u0161ev et al. on intelligent delegation; hierarchical orchestration with stack execution and lazy discovery; Cisco L8/L9 Internet of Agents; Team SA under open-ended agency; intent communication design space; Mitchell et al. on oversight degrading the overseer; Baum et al. on anticipatory oversight; HOTL legal discovery; the Alibaba HITL field experiment; Poelitz et al. on referential uncertainty; Noorani et al. on collaborative UQ; Suri et al. / SAGE on structured uncertainty; Matsnev on uncertainty decomposition). Research notes: `~/workspace/research_notes/` (MANAGER-AGENT-CHALLENGE-2025, INTELLIGENT-AI-DELEGATION-2026, HIERARCHICAL-ORCHESTRATION-STACK-2026, INTERNET-OF-AGENTS-L8-L9-2025, HUMAN-AGENTIC-TEAMING-SA-2026, INTENT-COMMUNICATION-DESIGN-SPACE-2025, OVERSIGHT-DEGRADES-OVERSEER-2026, ANTICIPATORY-OVERSIGHT-2026, HOTL-LEGAL-DISCOVERY-2026, ALIBABA-HITL-FIELD-EXPERIMENT-2026, REFERENTIAL-UNCERTAINTY-2026, COLLABORATIVE-UNCERTAINTY-QUANTIFICATION-2025, STRUCTURED-UNCERTAINTY-CLARIFICATION-2025, UNCERTAINTY-DECOMPOSITION-CLARIFICATION-2026, DECOUPLED-HITL-2026).",
+   "families": [],
+   "path": "/home/hatch/workspace/custom-skills/orchestration-oversight/SKILL.md"
+  },
+  {
    "name": "ovannotators-dataset-capture",
    "folder": "ovannotators-dataset-capture",
    "description": "Plan and run an ovannotators capture that turns renderer output or the user's own arrays into a training dataset: choose the writer and profile, supply the render variables it needs, choose the storage destination, and verify the written dataset. Use when the user asks to \"capture a COCO, KITTI, YOLO, BOP, LeRobot, or Cosmos dataset\", \"write ovrtx render outputs to a dataset\", \"save labeled images from a USD scene\", \"export synthetic data to S3\", \"package a dataset as WebDataset shards\", or \"which render vars does writer X need\". For a first dataset that names no format, source, or destination, start with ovannotators-dataset-quickstart. Not for adding a format or a destination; for those, see the new-writer and new-backend skills in the ovannotators repository.",
@@ -4092,6 +4106,13 @@
    "description": "Activation: Andy says \"Power Suit online\", \"activate Power Suit\", or opens the Power Suit Module dashboard. Deactivation: \"Power Suit standby\" / \"suit off\".",
    "families": [],
    "path": "/home/hatch/workspace/custom-skills/power-suit/SKILL.md"
+  },
+  {
+   "name": "problem-framing",
+   "folder": "problem-framing",
+   "description": "Built 28 Dec 2026 at Andy's order, from Google's \"Introduction to Machine Learning Problem Framing\" module (read live in full that day, all five lessons). The method is Google's; the wording and the standing orders are Samus's. This is the checklist Samus runs on a project \u2014 Andy's or an ML one \u2014 before anything gets built. Model last, question first.",
+   "families": [],
+   "path": "/home/hatch/workspace/custom-skills/problem-framing/SKILL.md"
   },
   {
    "name": "programmable-flow-protection",
