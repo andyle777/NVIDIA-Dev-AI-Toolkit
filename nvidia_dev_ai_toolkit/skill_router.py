@@ -9,6 +9,16 @@ SKILL.md before working. This router is the deterministic, local half
 of that pattern: it reads each SKILL.md's frontmatter (name,
 description, metadata tags) and ranks by weighted token overlap.
 Stdlib only; no model call; safe to run in CRUISE gear.
+
+Views: a skill may declare `views:` in its frontmatter — alternative
+task phrasings it should be retrievable by ("check a pull request",
+"review my diff"). Retrieval over a tool's own description alone
+misses the words tasks actually use; enriching the tool side with
+multiple views is the document-side half of Re-Invoke (Google
+Research, EMNLP 2024; note GOOGLE-RE-INVOKE-TOOL-RETRIEVAL-2026.md).
+Views are authored (or generated offline and pasted in) — never
+generated at query time, so the stdlib-only contract holds. Skills
+without views route exactly as before.
 """
 
 import json
@@ -86,11 +96,13 @@ def _unfold(value_lines):
 
 
 def parse_frontmatter(text):
-    """Extract {name, description, tags} from a SKILL.md's YAML frontmatter.
+    """Extract {name, description, tags, views} from a SKILL.md frontmatter.
 
     Deliberately a small parser, not a YAML engine: handles plain,
     quoted, and folded (>- / >) scalars for the two fields the router
-    needs, plus the metadata tags line when present.
+    needs, plus the metadata tags line when present. `views` accepts
+    either a comma-separated line (like tags) or an indented
+    dash-list under an empty `views:` key.
     """
     if not text.startswith("---"):
         return {}
@@ -99,12 +111,22 @@ def parse_frontmatter(text):
         return {}
     lines = text[3:end].splitlines()
     out = {}
+    views = []
     i = 0
     while i < len(lines):
         line = lines[i]
-        m = re.match(r"^(name|description|tags):\s*(.*)$", line)
+        m = re.match(r"^(name|description|tags|views):\s*(.*)$", line)
         if m:
             key, rest = m.group(1), m.group(2).strip()
+            if key == "views" and not rest:
+                i += 1
+                while i < len(lines):
+                    item = re.match(r"^\s+-\s+(.*)$", lines[i])
+                    if not item:
+                        break
+                    views.append(item.group(1).strip().strip("\"'"))
+                    i += 1
+                continue
             if rest in (">-", ">", "|-", "|"):
                 block = []
                 i += 1
@@ -120,9 +142,14 @@ def parse_frontmatter(text):
     raw_tags = out.pop("tags", "")
     if raw_tags:
         tags = [t.strip().strip("\"'") for t in raw_tags.split(",") if t.strip()]
+    raw_views = out.pop("views", "")
+    if raw_views:
+        views.extend(v.strip().strip("\"'")
+                     for v in raw_views.split(",") if v.strip())
     return {"name": out.get("name", ""),
             "description": out.get("description", ""),
-            "tags": tags}
+            "tags": tags,
+            "views": views}
 
 
 def build_index(library_dir=DEFAULT_LIBRARY):
@@ -150,6 +177,7 @@ def build_index(library_dir=DEFAULT_LIBRARY):
             "folder": folder,
             "description": description,
             "families": families_for(name, fm.get("tags", ())),
+            "views": fm.get("views", []),
             "path": skill_md,
         })
     return entries
@@ -169,9 +197,11 @@ def load_index(index_path):
 def query(entries, task, limit=5):
     """Rank skills for a task description.
 
-    Scoring: name-token hits weigh 3x, description-token hits 1x, and a
-    whole-phrase hit on the skill name is decisive. Deterministic —
-    ties break on skill name so results are stable across runs.
+    Scoring: name-token hits weigh 3x, view-token hits 2x,
+    description-token hits 1x, and a whole-phrase hit on the skill
+    name is decisive. Deterministic — ties break on skill name so
+    results are stable across runs. Entries from an index saved
+    before views existed simply have no views and score as before.
     """
     if not task or not task.strip():
         return []
@@ -184,7 +214,11 @@ def query(entries, task, limit=5):
         name_tokens = set(_tokens(e["name"].replace("-", " ")))
         desc_tokens = _tokens(e["description"])
         desc_set = set(desc_tokens)
-        score = 3 * len(qset & name_tokens) + len(qset & desc_set)
+        view_set = set()
+        for view in e.get("views", []):
+            view_set.update(_tokens(view))
+        score = (3 * len(qset & name_tokens) + 2 * len(qset & view_set)
+                 + len(qset & desc_set))
         # Frequency nudge: a token the description leans on repeatedly
         # is a stronger signal than a passing mention.
         score += sum(1 for t in desc_tokens if t in qset) // 4
