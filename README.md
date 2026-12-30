@@ -1,6 +1,6 @@
 # NVIDIA Dev AI Toolkit
 
-**Repository baseline:** `3a761e27` records the initial standalone release and 24/24 suite. The skill index describes a 639-entry local library snapshot, not a guarantee the installed library is identical on another machine. The gateway remains explicitly gated.
+**Repository baseline:** `3a761e27` records the initial standalone release. Current head is `7ce3bb9a`, with the full suite at 29/29 plus the router views tests at 8/8. The skill index describes a 645-entry local library snapshot, not a guarantee the installed library is identical on another machine. The gateway remains explicitly gated.
 
 Samus's harness-layer dev toolkit. Built 26 Dec 2026 as the
 **NVIDIA Dev Engine** at Andy's order ("Make The NVIDIA Dev Engine
@@ -12,12 +12,12 @@ It fuses the night's NVIDIA haul into one routed system:
 
 1. **Skill router** (`nvidia_dev_ai_toolkit/skill_router.py`) — a
    real index over the local skill library in
-   `~/workspace/custom-skills/` (639 skills: the 551 from
-   NVIDIA/skills, the BioNeMo plugin members, and the pre-existing
-   loadout). Each entry carries the skill's name, one-line purpose
+   `~/workspace/custom-skills/` (645 skills in the current local
+   library snapshot). Each entry carries the skill's name, one-line purpose
    (from its SKILL.md frontmatter), and family tags. `query()`
    returns ranked candidates for a task description — deterministic
-   weighted token scoring, no model call. Follows the
+   weighted token scoring, no model call. The router also supports
+   per-skill `views:` routing (landed 29 Dec 2026). Follows the
    catalogue-router pattern of the library's own
    `nvidia-skill-finder` skill.
 2. **Gateway route** (`nvidia_dev_ai_toolkit/gateway.py`) — bulk
@@ -95,7 +95,7 @@ python3 -m unittest discover -s tests -v
 **Proven (26 Dec 2026, original build; re-verified under the new
 name 27 Dec 2026):**
 
-- Skill index builds over the real library: 639 skills; router
+- Skill index builds over the real library: 645 skills; router
   returns sane ranked candidates on live queries.
 - Direct Workers AI `ai-run` route through the wrapper: live call
   returned `status: ok`, 263 tokens, 8.955 neurons. The model
@@ -103,8 +103,9 @@ name 27 Dec 2026):**
   bare-prompt behaviour, and the reason gateway output is treated
   as untrusted.
 - Aurora fusion: real registration, routing, submit, dispatch, and
-  refusal, per the test suite (29 tests, all passing, on full
-  `tests/` discovery — proof run 29 Dec 2026; `test_engine.py`
+  refusal, per the test suite (29/29 on full
+  `tests/` discovery — proof run 29 Dec 2026 — plus the router
+  views tests at 8/8; `test_engine.py`
   alone is 24 — see `BUILD-REPORT.md` for the original build
   record).
 
@@ -115,7 +116,7 @@ name 27 Dec 2026):**
   is not a registered connector host. The client treats gateway
   routing as optional and falls back to direct `ai-run`, flagged
   in results.
-- The 639 skills are installed, not mastered: every one is SEALED
+- The 645 skills are installed, not mastered: every one is SEALED
   under the Pause-Gated Ledger until a proof event moves it.
 - The toolkit is routing/orchestration only (stdlib Python). It
   runs no inference and drives no GPU; the blueprints it cites
